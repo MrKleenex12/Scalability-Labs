@@ -1,0 +1,14 @@
+services:
+  db-primary:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: chirp
+      POSTGRES_PASSWORD: chirp
+      POSTGRES_DB: chirp
+    ports: ["5432:5432"]
+    volumes:
+      - ./db/init.sql:/docker-entrypoint-initdb.d/01-init.sql
+
+  redis:
+    image: redis:7
+    ports: ["6379:6379"]
